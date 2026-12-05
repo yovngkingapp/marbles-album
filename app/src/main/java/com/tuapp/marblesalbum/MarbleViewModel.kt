@@ -17,27 +17,34 @@ class MarbleViewModel(app: Application) : AndroidViewModel(app) {
     val marbles: StateFlow<List<Marble>> = _marbles.asStateFlow()
 
     init {
-        // Cargar caché local primero
-        _marbles.value = SimpleStore.load(app)
-        // Escuchar cambios en Firestore
+        try {
+            _marbles.value = SimpleStore.load(app)
+        } catch (e: Exception) { }
+
         listenerRegistration = collection.addSnapshotListener { snapshot, error ->
             if (error != null) return@addSnapshotListener
             if (snapshot != null) {
-                val remoteMarbles = snapshot.toObjects(Marble::class.java)
-                _marbles.value = remoteMarbles
-                // Actualizar caché local
-                SimpleStore.save(app, remoteMarbles)
+                try {
+                    val remoteMarbles = snapshot.toObjects(Marble::class.java)
+                    _marbles.value = remoteMarbles
+                    SimpleStore.save(app, remoteMarbles)
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             }
         }
     }
 
     fun addMarble(marble: Marble) {
-        // Guardar en Firestore (esto disparará el listener y actualizará la lista)
-        collection.document(marble.id).set(marble)
+        try {
+            collection.document(marble.id).set(marble)
+        } catch (e: Exception) { }
     }
 
     fun deleteMarble(id: String) {
-        collection.document(id).delete()
+        try {
+            collection.document(id).delete()
+        } catch (e: Exception) { }
     }
 
     override fun onCleared() {
