@@ -3,12 +3,12 @@ package com.tuapp.marblesalbum
 import java.util.UUID
 
 data class Marble(
-    val id: String = UUID.randomUUID().toString(),
-    val apodo: String = "",
-    val fotoUri: String = "",
-    val estado: String = "TENGO", // TENGO / QUIERO / NO_COMPRAR
-    val fechaObtencion: Long = System.currentTimeMillis(),
-    val quienMeLaDio: String = "",
-    val esFavorita: Boolean = false,
-    val infoExtra: String = ""
+    var id: String = UUID.randomUUID().toString(),
+    var apodo: String = "",
+    var fotoUri: String = "",
+    var estado: String = "TENGO", // TENGO / QUIERO / NO_COMPRAR
+    var fechaObtencion: Long = System.currentTimeMillis(),
+    var quienMeLaDio: String = "",
+    var esFavorita: Boolean = false,
+    var infoExtra: String = ""
 )
